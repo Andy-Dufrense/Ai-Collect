@@ -69,11 +69,14 @@ class GitHubScriptTests(unittest.TestCase):
         workflow = (
             project_dir / ".github" / "workflows" / "update-pages.yml"
         ).read_text(encoding="utf-8")
+        tests_workflow = (
+            project_dir / ".github" / "workflows" / "tests.yml"
+        ).read_text(encoding="utf-8")
 
         self.assertIn("timeout-minutes: 90", workflow)
-        self.assertIn("python -m unittest discover -s tests -v", workflow)
         self.assertIn('python-version: "3.14"', workflow)
-        self.assertIn("continue-on-error: true", workflow)
+        self.assertNotIn("python -m unittest", workflow)
+        self.assertIn("python -m unittest discover -s tests -v", tests_workflow)
         self.assertIn("for attempt in 1 2 3", workflow)
         self.assertIn("git rebase origin/main", workflow)
 
