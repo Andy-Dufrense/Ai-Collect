@@ -71,6 +71,23 @@ class NewsFilterTests(unittest.TestCase):
         self.assertEqual(sources[0]["category"], "微信公众号")
         self.assertEqual(sources[0]["private"], "1")
 
+    def test_verified_custom_sources_are_loaded(self) -> None:
+        wechat_sources = [
+            source
+            for source in RSS_SOURCES
+            if "wechat2rss.xlab.app/feed/" in source.get("url", "")
+        ]
+        music_sources = [
+            source
+            for source in RSS_SOURCES
+            if (
+                "midifan.com/rss-" in source.get("url", "")
+                or "bbs.cndzq.com/forum.php?mod=rss" in source.get("url", "")
+            )
+        ]
+        self.assertEqual(len(wechat_sources), 28)
+        self.assertEqual(len(music_sources), 4)
+
     """验证需求中的关键词过滤规则。"""
 
     def test_keeps_news_with_ai_and_music_keywords(self) -> None:
