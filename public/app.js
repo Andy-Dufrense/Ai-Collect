@@ -10,7 +10,6 @@ const state = {
     currentPage: 1,
 };
 const PAGE_SIZE = 20;
-const MAX_ITEMS_PER_SOURCE_PER_PAGE = 3;
 const DATE_TIME_FORMATTER = new Intl.DateTimeFormat("zh-CN", {
     timeZone: "Asia/Shanghai",
     year: "numeric",
@@ -153,56 +152,6 @@ function itemSearchText(item) {
     ].join(" ").toLocaleLowerCase();
 }
 
-function sourceGroup(item) {
-    if (item.category === "搜狗微信") return "搜狗微信";
-    if (String(item.source || "").toLowerCase().startsWith("github")) {
-        return "GitHub";
-    }
-    return item.source || "未知来源";
-}
-
-function balanceSourceDiversity(items) {
-    let remaining = [...items];
-    const balanced = [];
-    while (remaining.length) {
-        const selected = [];
-        const deferred = [];
-        const counts = new Map();
-        let consumed = 0;
-
-        for (let index = 0; index < remaining.length; index += 1) {
-            if (selected.length >= PAGE_SIZE) {
-                consumed = index;
-                break;
-            }
-            const item = remaining[index];
-            const group = sourceGroup(item);
-            const count = counts.get(group) || 0;
-            if (count < MAX_ITEMS_PER_SOURCE_PER_PAGE) {
-                selected.push(item);
-                counts.set(group, count + 1);
-            } else {
-                deferred.push(item);
-            }
-        }
-        if (consumed === 0) {
-            consumed = remaining.length;
-        }
-
-        const fillCount = Math.min(
-            PAGE_SIZE - selected.length,
-            deferred.length
-        );
-        selected.push(...deferred.slice(0, fillCount));
-        balanced.push(...selected);
-        remaining = [
-            ...deferred.slice(fillCount),
-            ...remaining.slice(consumed),
-        ];
-    }
-    return balanced;
-}
-
 function compareRankedItems(left, right, sortBy) {
     if (sortBy === "heat") {
         const heatOrder = right.heat_score - left.heat_score;
@@ -298,7 +247,7 @@ function rankItems() {
         .sort((left, right) => {
             return compareRankedItems(left, right, sortBy);
         });
-    return balanceSourceDiversity(sortedItems);
+    return sortedItems;
 }
 
 function shanghaiDate(value) {

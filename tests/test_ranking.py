@@ -276,7 +276,7 @@ class RankingTests(unittest.TestCase):
             {"AI 编曲插件发布", "MIDI 控制器与配套软件更新"},
         )
 
-    def test_one_source_cannot_fill_an_entire_page(self) -> None:
+    def test_time_order_can_fill_page_from_one_source(self) -> None:
         sogou_items = [
             make_item(
                 f"搜狗微信资讯 {index}",
@@ -303,11 +303,10 @@ class RankingTests(unittest.TestCase):
             now=self.now,
         )
         first_page = ranked[:20]
-        self.assertLessEqual(
+        self.assertEqual(
             sum(item["source"] == "搜狗微信" for item in first_page),
-            3,
+            20,
         )
-        self.assertGreater(len({item["source"] for item in first_page}), 6)
 
     def test_heat_and_relevance_sort_modes(self) -> None:
         items = [
