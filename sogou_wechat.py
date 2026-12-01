@@ -26,10 +26,34 @@ from config import (
     SOGOU_PAGES_PER_QUERY,
 )
 from news_filter import is_relevant_news
+from text_utils import charset_from_content_type, decode_html_content
 
 
 SOGOU_SEARCH_URL = "https://weixin.sogou.com/weixin"
 SOGOU_DEBUG_PATH = DATA_DIR / "sogou_debug.html"
+
+
+def _response_text(response: object) -> str:
+    """按声明编码解码搜狗页面，避免中文验证码页被误判。"""
+
+    content = getattr(response, "content", None)
+    if isinstance(content, bytes):
+        headers = getattr(response, "headers", {}) or {}
+        content_type = headers.get("content-type", "")
+        if not content_type and hasattr(headers, "items"):
+            content_type = next(
+                (
+                    value
+                    for key, value in headers.items()
+                    if str(key).casefold() == "content-type"
+                ),
+                "",
+            )
+        return decode_html_content(
+            content,
+            declared_encoding=charset_from_content_type(str(content_type)),
+        )
+    return str(getattr(response, "text", "") or "")
 
 
 def make_sogou_dedupe_key(title: str) -> str:
@@ -334,22 +358,22 @@ def fetch_sogou_query(
         try:
             response = session.get(url, timeout=REQUEST_TIMEOUT_SECONDS)
             response.raise_for_status()
-            response.encoding = response.apparent_encoding or response.encoding
+            response_text = _response_text(response)
         except requests.RequestException:
             if page == 1:
                 raise
             break
 
         if (
-            "请输入验证码" in response.text
-            or "seccodeImage" in response.text
-            or "antispider" in response.text
-            or "访问过于频繁" in response.text
+            "请输入验证码" in response_text
+            or "seccodeImage" in response_text
+            or "antispider" in response_text
+            or "访问过于频繁" in response_text
         ):
             raise ValueError("搜狗要求输入验证码，本类来源本轮跳过")
 
         page_items, page_total, _page_matched = parse_sogou_results(
-            response.text,
+            response_text,
             page_url=response.url,
             query=result_query,
         )
@@ -373,7 +397,7 @@ def fetch_sogou_query(
                         for item in response.history
                     )
                     + "\n\n"
-                    + response.text,
+                    + response_text,
                     encoding="utf-8",
                 )
                 raise ValueError(

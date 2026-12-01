@@ -494,6 +494,7 @@ class RssFetcherTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp_dir:
             database_path = Path(temp_dir) / "sogou-continue.db"
             queries: list[str] = []
+            time_ranges: list[str] = []
 
             def fake_sogou(
                 _session: object,
@@ -501,6 +502,7 @@ class RssFetcherTests(unittest.TestCase):
                 **_kwargs: object,
             ):
                 queries.append(query)
+                time_ranges.append(str(_kwargs.get("time_range") or ""))
                 if query == "没有结果的词":
                     raise ValueError("搜狗没有返回搜索结果")
                 return (
@@ -542,6 +544,7 @@ class RssFetcherTests(unittest.TestCase):
                 result = fetch_and_save_news()
 
             self.assertEqual(queries, ["没有结果的词", "AI编曲"])
+            self.assertEqual(time_ranges, ["2", "2"])
             self.assertEqual(result.successful_sources, 1)
             self.assertEqual(result.source_count, 2)
 

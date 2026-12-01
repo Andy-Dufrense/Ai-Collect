@@ -1109,6 +1109,7 @@ SOGOU_PAGES_PER_QUERY: Final[int] = max(
     1,
     int(_read_positive_number("SOGOU_PAGES_PER_QUERY", 2)),
 )
+SOGOU_RECENT_TIME_RANGE: Final[str] = "2"
 SOGOU_PAGE_DELAY_SECONDS: Final[float] = max(
     0.5,
     _read_positive_number("SOGOU_PAGE_DELAY_SECONDS", 1.5),

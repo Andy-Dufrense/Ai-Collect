@@ -56,6 +56,7 @@ from config import (
     SOGOU_FILTER_VERSION,
     SOGOU_EXPLICIT_SITES,
     SOGOU_QUERY_DELAY_SECONDS,
+    SOGOU_RECENT_TIME_RANGE,
     SOGOU_WECHAT_QUERIES,
     WATCHED_ARTICLE_URLS,
     get_fetch_lock_path,
@@ -1412,6 +1413,7 @@ def _fetch_and_save_news_unlocked() -> FetchResult:
                         route.session,
                         search_query,
                         source_query=query,
+                        time_range=SOGOU_RECENT_TIME_RANGE,
                         minimum_publish_date=start_date,
                     )
                 except requests.RequestException as exc:

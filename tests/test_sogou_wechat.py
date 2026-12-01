@@ -7,6 +7,7 @@ import unittest
 from bs4 import BeautifulSoup
 
 from sogou_wechat import (
+    _response_text,
     _extract_publish_time,
     _resolve_sogou_article_link,
     build_stable_sogou_fallback_link,
@@ -45,6 +46,18 @@ SOGOU_HTML = """
 
 
 class SogouWechatTests(unittest.TestCase):
+    def test_gbk_sogou_page_is_decoded_before_captcha_check(self) -> None:
+        class Response:
+            content = (
+                '<html><head><meta charset="gbk"></head>'
+                "<body>请输入验证码</body></html>"
+            ).encode("gb18030")
+            text = "ÇëÊäÈëÑéÖ¤Âë"
+            apparent_encoding = "windows-1251"
+            headers = {"Content-Type": "text/html"}
+
+        self.assertIn("请输入验证码", _response_text(Response()))
+
     def test_query_is_url_encoded(self) -> None:
         url = build_sogou_url("AI音乐")
         self.assertIn("query=AI%E9%9F%B3%E4%B9%90", url)
