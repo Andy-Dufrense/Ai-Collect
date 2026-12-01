@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0">
+	<channel>
+		<title>新闻 - midifan：我们关注电脑音乐</title>
+		<description>midifan：我们关注电脑音乐</description>
+		<language>zh-cn</language>
+		<link>//www.midifan.com/modulenews-index.htm</link>
+		<item>
+			<title>Midifan 现场图文直播中：NAMM Show 2026 美国乐展</title>
+			<link>//www.midifan.com/modulenews-detailview-57762.htm</link>
+			<description>示例条目，仅用于离线测试。</description>
+			<author>musiX</author>
+			<pubDate>2026-12-01</pubDate>
+		</item>
+		<item>
+			<title>某合成器厂商发布新固件</title>
+			<link>//www.midifan.com/modulenews-detailview-57761.htm</link>
+			<description>示例条目，仅用于离线测试。</description>
+			<author>musiX</author>
+			<pubDate>2026-11-30</pubDate>
+		</item>
+		<item>
+			<title>旧闻示例</title>
+			<link>//www.midifan.com/modulenews-detailview-50000.htm</link>
+			<description>示例条目，仅用于离线测试。</description>
+			<author>musiX</author>
+			<pubDate>2026-01-20</pubDate>
+		</item>
+	</channel>
+</rss>

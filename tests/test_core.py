@@ -1234,6 +1234,76 @@ class DatabaseTests(unittest.TestCase):
         self.assertEqual(inserted, 0)
         self.assertEqual(get_news_count(), 0)
 
+    def test_same_title_from_different_sources_is_deduped_nearby(self) -> None:
+        fetched_at = datetime(2026, 12, 1, 8, 0, tzinfo=timezone.utc)
+        template = {
+            "title": "AI 音乐工具发布全新生成功能",
+            "publish_time": "2026-12-01T07:00:00+00:00",
+            "summary": "AI 音乐制作工具功能更新",
+            "category": "音乐科技",
+        }
+        first = save_news_items(
+            [
+                {
+                    **template,
+                    "link": "https://example.com/article-a",
+                    "source": "官网 RSS",
+                    "dedupe_key": "article-a",
+                }
+            ],
+            fetched_at,
+        )
+        second = save_news_items(
+            [
+                {
+                    **template,
+                    "link": "https://wechat.example/article-a",
+                    "source": "微信公众号 · 测试号",
+                    "dedupe_key": "article-b",
+                }
+            ],
+            fetched_at,
+        )
+
+        self.assertEqual(first, 1)
+        self.assertEqual(second, 0)
+        self.assertEqual(get_news_count(), 1)
+
+    def test_same_title_far_apart_is_not_deduped(self) -> None:
+        template = {
+            "title": "AI 音乐工具发布全新生成功能",
+            "summary": "AI 音乐制作工具功能更新",
+            "category": "音乐科技",
+        }
+        first = save_news_items(
+            [
+                {
+                    **template,
+                    "link": "https://example.com/article-old",
+                    "source": "官网 RSS",
+                    "publish_time": "2026-12-01T07:00:00+00:00",
+                    "dedupe_key": "article-old",
+                }
+            ],
+            datetime(2026, 12, 1, 8, 0, tzinfo=timezone.utc),
+        )
+        second = save_news_items(
+            [
+                {
+                    **template,
+                    "link": "https://example.com/article-new",
+                    "source": "官网 RSS",
+                    "publish_time": "2026-12-20T07:00:00+00:00",
+                    "dedupe_key": "article-new",
+                }
+            ],
+            datetime(2026, 12, 20, 8, 0, tzinfo=timezone.utc),
+        )
+
+        self.assertEqual(first, 1)
+        self.assertEqual(second, 1)
+        self.assertEqual(get_news_count(), 2)
+
     def test_short_category_prefix_is_removed_before_storage(self) -> None:
         fetched_at = datetime(2026, 11, 23, 1, 0, tzinfo=timezone.utc)
         save_news_items(
@@ -1622,7 +1692,9 @@ class DatabaseTests(unittest.TestCase):
             ],
             now,
         )
-        self.assertEqual(get_news_count(), 3)
+        # 两个完全相同的标题在写入时已按跨来源标题规则合并；
+        # 第三条仍等待初始化阶段的百度前缀去重。
+        self.assertEqual(get_news_count(), 2)
 
         initialize_database()
 

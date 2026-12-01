@@ -551,6 +551,31 @@ export CUSTOM_SOURCES_JSON='{"sources":[{"source":"机器之心公众号","url":
 HTTPS RSS 地址。仅在本机 `localhost` 运行的 RSS 服务无法被 GitHub Actions
 访问。
 
+自动匹配公开目录中的公众号：
+
+```bash
+python3 scripts/discover_wechat2rss.py --dry-run
+python3 scripts/discover_wechat2rss.py
+```
+
+验证当前自定义 Feed：
+
+```bash
+python3 scripts/verify_feeds.py custom_sources.json
+```
+
+2026-12-01 交付结果保存在：
+
+```text
+reference/wechat_feeds_report.md
+reference/wechat_feeds_verified.json
+reference/wechat2rss_directory_full.json
+docs/wechat-rss-delivery-2026-12-01.md
+```
+
+项目已把跨来源规范化标题在 7 天内视为同一文章，避免同一个公众号文章从
+普通官网 RSS、公众号 Feed 和搜索通道重复出现。
+
 ## 十、GitHub Pages（免费长期在线）
 
 GitHub Pages 是无服务器方案，适合不希望购买云服务器的场景。它不是直接运行

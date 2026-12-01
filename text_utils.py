@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+import unicodedata
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
@@ -181,6 +182,18 @@ def strip_title_category_prefix(title: str) -> str:
     value = str(title or "").strip()
     cleaned = _TITLE_CATEGORY_PREFIX_PATTERN.sub("", value, count=1).strip()
     return cleaned or value
+
+
+def normalized_title_key(title: str) -> str:
+    """生成用于短期跨来源去重的标题指纹。"""
+
+    value = unicodedata.normalize("NFKC", strip_title_category_prefix(title))
+    normalized = re.sub(
+        r"[^0-9a-z\u3400-\u9fff]+",
+        "",
+        value.casefold(),
+    )
+    return normalized if len(normalized) >= 8 else ""
 
 
 def recover_title_from_summary(

@@ -117,6 +117,20 @@ BAIDU_SEARCH_HTML = """<!doctype html>
 </body></html>
 """.encode("utf-8")
 
+MIDIFAN_SHORT_DATE_RSS = """<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Midifan</title>
+    <item>
+      <title>新款 MIDI 控制器与合成器软件发布</title>
+      <link>//www.midifan.com/archives/2026/new-controller.html</link>
+      <description>面向音乐制作的 MIDI 控制器新品。</description>
+      <pubDate>2026-12-01</pubDate>
+    </item>
+  </channel>
+</rss>
+""".encode("utf-8")
+
 
 class FakeResponse:
     """模拟 requests.Response 中最少的必要接口。"""
@@ -343,6 +357,25 @@ class RssFetcherTests(unittest.TestCase):
         self.assertEqual(items[0]["title"], "AI 编曲工具正式发布")
         self.assertEqual(items[0]["summary"], "这是一款面向 音乐 创作的工具。")
         self.assertEqual(items[0]["publish_time"], "2026-11-16T07:00:00+00:00")
+
+    def test_midifan_short_date_and_protocol_relative_link(self) -> None:
+        items, total, matched = fetch_one_source(
+            FakeSession(MIDIFAN_SHORT_DATE_RSS),
+            "Midifan 新闻",
+            "https://www.midifan.com/rss-news.htm",
+            "音乐科技",
+        )
+
+        self.assertEqual(total, 1)
+        self.assertEqual(matched, 1)
+        self.assertEqual(
+            items[0]["link"],
+            "https://www.midifan.com/archives/2026/new-controller.html",
+        )
+        self.assertEqual(
+            items[0]["publish_time"],
+            "2026-12-01T00:00:00+00:00",
+        )
 
     def test_empty_feed_raises_value_error(self) -> None:
         with self.assertRaises(ValueError):

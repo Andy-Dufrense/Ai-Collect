@@ -9,6 +9,7 @@ from text_utils import (
     charset_from_content_type,
     decode_html_content,
     is_likely_mojibake,
+    normalized_title_key,
     recover_publish_time_from_summary,
     recover_title_from_summary,
     repair_mojibake,
@@ -124,6 +125,13 @@ class TextUtilsTests(unittest.TestCase):
                     strip_title_category_prefix(title),
                     expected,
                 )
+
+    def test_normalized_title_key_ignores_label_and_punctuation(self) -> None:
+        self.assertEqual(
+            normalized_title_key("[新闻] AI 音乐 工具发布"),
+            normalized_title_key("AI音乐工具发布"),
+        )
+        self.assertEqual(normalized_title_key("AI"), "")
 
     def test_organ_title_can_be_recovered_from_correct_summary(self) -> None:
         title = "[ ���� ] IK Multimedia ���� iLoud Micro Monitor 2 ��������"

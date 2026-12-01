@@ -1,3 +1,164 @@
 {
-  "sources": []
+  "sources": [
+    {
+      "source": "微信公众号 · 腾讯技术工程",
+      "url": "https://wechat2rss.xlab.app/feed/9685937b45fe9c7a526dbc32e4f24ba879a65b9a.xml",
+      "category": "国内科技"
+    },
+    {
+      "source": "微信公众号 · 阿里技术",
+      "url": "https://wechat2rss.xlab.app/feed/6e1f9b775f7a5841ac1a94310f0478b45a02ec01.xml",
+      "category": "国内科技"
+    },
+    {
+      "source": "微信公众号 · 阿里云开发者",
+      "url": "https://wechat2rss.xlab.app/feed/c74ed6db00cfbf16f2a048a165b4453f982681f0.xml",
+      "category": "国内科技"
+    },
+    {
+      "source": "微信公众号 · 阿里巴巴中间件",
+      "url": "https://wechat2rss.xlab.app/feed/ede34e7a9aff5e93ad159ebfd27075710a963f54.xml",
+      "category": "国内科技"
+    },
+    {
+      "source": "微信公众号 · 字节跳动技术团队",
+      "url": "https://wechat2rss.xlab.app/feed/4025ea55575daf8bfd8227e68b28d9638b073267.xml",
+      "category": "国内科技"
+    },
+    {
+      "source": "微信公众号 · 美团技术团队",
+      "url": "https://wechat2rss.xlab.app/feed/eb4d04149424a874693a51c6fdda0dba8673f5e4.xml",
+      "category": "国内科技"
+    },
+    {
+      "source": "微信公众号 · 小米技术",
+      "url": "https://wechat2rss.xlab.app/feed/20bc9c3251b3c4f73d3b53aa1f1ab853d05d4cbc.xml",
+      "category": "国内科技"
+    },
+    {
+      "source": "微信公众号 · 得物技术",
+      "url": "https://wechat2rss.xlab.app/feed/f3a42bd249ec6e8834ae761d8d0f85a949950944.xml",
+      "category": "国内科技"
+    },
+    {
+      "source": "微信公众号 · Datawhale",
+      "url": "https://wechat2rss.xlab.app/feed/4d620d988cb21cfeefd2263207221f0dc70df9ff.xml",
+      "category": "国内科技"
+    },
+    {
+      "source": "微信公众号 · 我爱计算机视觉",
+      "url": "https://wechat2rss.xlab.app/feed/b81ffcfff1107b5265cd7e39de610dc7ca72caf4.xml",
+      "category": "国内科技"
+    },
+    {
+      "source": "微信公众号 · PaperWeekly",
+      "url": "https://wechat2rss.xlab.app/feed/3be891c2f4e526629ab055a297cc2cd6c1f0a563.xml",
+      "category": "国内科技"
+    },
+    {
+      "source": "微信公众号 · 夕小瑶科技说",
+      "url": "https://wechat2rss.xlab.app/feed/a1cd365aa14ed7d64cabfc8aa086da40ecaba34d.xml",
+      "category": "国内科技"
+    },
+    {
+      "source": "微信公众号 · 集智俱乐部",
+      "url": "https://wechat2rss.xlab.app/feed/8540570d27c0bfe0a219173cf1ace83ae79445cb.xml",
+      "category": "国内科技"
+    },
+    {
+      "source": "微信公众号 · 机器之心",
+      "url": "https://wechat2rss.xlab.app/feed/51e92aad2728acdd1fda7314be32b16639353001.xml",
+      "category": "国内科技"
+    },
+    {
+      "source": "微信公众号 · 量子位",
+      "url": "https://wechat2rss.xlab.app/feed/7131b577c61365cb47e81000738c10d872685908.xml",
+      "category": "国内科技"
+    },
+    {
+      "source": "微信公众号 · 新智元",
+      "url": "https://wechat2rss.xlab.app/feed/ede30346413ea70dbef5d485ea5cbb95cca446e7.xml",
+      "category": "国内科技"
+    },
+    {
+      "source": "微信公众号 · 极客公园",
+      "url": "https://wechat2rss.xlab.app/feed/1a5aec98e71c707c8ca092bc2c255b9d4bac477d.xml",
+      "category": "国内科技"
+    },
+    {
+      "source": "微信公众号 · 小众软件",
+      "url": "https://wechat2rss.xlab.app/feed/3261d5a75cfef238650a2cabd4bbf99669c2f334.xml",
+      "category": "音乐科技"
+    },
+    {
+      "source": "微信公众号 · 娜璋AI安全之家",
+      "url": "https://wechat2rss.xlab.app/feed/ac86a71f04b6d10cc5a87ec9ecc8c94fff5d80d1.xml",
+      "category": "国内科技"
+    },
+    {
+      "source": "微信公众号 · 腾讯玄武实验室",
+      "url": "https://wechat2rss.xlab.app/feed/923c0e2f33b6d39c8a826a90f185725f0edb10e8.xml",
+      "category": "国内科技"
+    },
+    {
+      "source": "微信公众号 · 腾讯科恩实验室",
+      "url": "https://wechat2rss.xlab.app/feed/13584cb01e8bf3297943a0dad49e53c6faf20611.xml",
+      "category": "国内科技"
+    },
+    {
+      "source": "微信公众号 · 奇安信XLab",
+      "url": "https://wechat2rss.xlab.app/feed/5c7b6eec254fbb0afac7abf4eae95573fc374555.xml",
+      "category": "国内科技"
+    },
+    {
+      "source": "微信公众号 · 奇安信技术研究院",
+      "url": "https://wechat2rss.xlab.app/feed/77a8d89f12dcb0aa75a19731e474a63427089081.xml",
+      "category": "国内科技"
+    },
+    {
+      "source": "微信公众号 · 绿盟科技研究通讯",
+      "url": "https://wechat2rss.xlab.app/feed/21b46d78e363b85d6927970267ecea4904f06bc8.xml",
+      "category": "国内科技"
+    },
+    {
+      "source": "微信公众号 · 微步在线研究响应中心",
+      "url": "https://wechat2rss.xlab.app/feed/ac64c385ebcdb17fee8df733eb620a22b979928c.xml",
+      "category": "国内科技"
+    },
+    {
+      "source": "微信公众号 · 360威胁情报中心",
+      "url": "https://wechat2rss.xlab.app/feed/920f171e3dae0c8eeb4c97b366b229ba19807732.xml",
+      "category": "国内科技"
+    },
+    {
+      "source": "微信公众号 · 安全学术圈",
+      "url": "https://wechat2rss.xlab.app/feed/8c5d5f0004e7231abeb01dac49cac5da4ec6933d.xml",
+      "category": "国内科技"
+    },
+    {
+      "source": "微信公众号 · DataCon大数据安全分析比赛",
+      "url": "https://wechat2rss.xlab.app/feed/4ebcb3d5a0bdb5fada48eb901a77910f8cbef585.xml",
+      "category": "国内科技"
+    },
+    {
+      "source": "Midifan 新闻",
+      "url": "https://www.midifan.com/rss-news.htm",
+      "category": "音乐科技"
+    },
+    {
+      "source": "Midifan 硬件",
+      "url": "https://www.midifan.com/rss-hardware.htm",
+      "category": "音乐科技"
+    },
+    {
+      "source": "Midifan 软件",
+      "url": "https://www.midifan.com/rss-software.htm",
+      "category": "音乐科技"
+    },
+    {
+      "source": "中国电子琴信息网论坛",
+      "url": "https://bbs.cndzq.com/forum.php?mod=rss",
+      "category": "音乐科技"
+    }
+  ]
 }

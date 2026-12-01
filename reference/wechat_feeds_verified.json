@@ -1,0 +1,431 @@
+[
+ {
+  "target": "腾讯技术工程",
+  "url": "https://wechat2rss.xlab.app/feed/9685937b45fe9c7a526dbc32e4f24ba879a65b9a.xml",
+  "category": "国内科技",
+  "status": 200,
+  "bytes": 2824880,
+  "items": 20,
+  "latest": "2026-11-30T10:14:00.000Z",
+  "firstTitles": [
+   "让AI 24小时维护自己的代码仓库：腾讯LoopForge实战指南",
+   "如何让Agent 记得住、查得准、改得对？腾讯Octop Memory实践"
+  ]
+ },
+ {
+  "target": "阿里技术",
+  "url": "https://wechat2rss.xlab.app/feed/6e1f9b775f7a5841ac1a94310f0478b45a02ec01.xml",
+  "category": "国内科技",
+  "status": 200,
+  "bytes": 3183008,
+  "items": 20,
+  "latest": "2026-11-30T10:01:00.000Z",
+  "firstTitles": [
+   "码上 2027，AI Coding 嘉年华核心议程一览",
+   "一个 7B 模型服务冷启动要 2 分半，我们把它压进了 12 秒"
+  ]
+ },
+ {
+  "target": "阿里云开发者",
+  "url": "https://wechat2rss.xlab.app/feed/c74ed6db00cfbf16f2a048a165b4453f982681f0.xml",
+  "category": "国内科技",
+  "status": 200,
+  "bytes": 2385326,
+  "items": 20,
+  "latest": "2026-11-30T01:45:00.000Z",
+  "firstTitles": [
+   "基于 LLM Wiki、OKF 与 Git 的Agent知识库：淘宝直播互动团队",
+   "千问 AI Arena：让你的智能体走进支付宝"
+  ]
+ },
+ {
+  "target": "阿里巴巴中间件",
+  "url": "https://wechat2rss.xlab.app/feed/ede34e7a9aff5e93ad159ebfd27075710a963f54.xml",
+  "category": "国内科技",
+  "status": 200,
+  "bytes": 2157918,
+  "items": 20,
+  "latest": "2026-11-30T09:35:00.000Z",
+  "firstTitles": [
+   "AgentTeams 更新：一键部署自动化 AI 研发团队",
+   "还有两天，上新"
+  ]
+ },
+ {
+  "target": "字节跳动技术团队",
+  "url": "https://wechat2rss.xlab.app/feed/4025ea55575daf8bfd8227e68b28d9638b073267.xml",
+  "category": "国内科技",
+  "status": 200,
+  "bytes": 1621052,
+  "items": 20,
+  "latest": "2026-11-27T10:17:00.000Z",
+  "firstTitles": [
+   "直播预告｜字节跳动 ByteKMP 技术沙龙：从基建优化到业务落地",
+   "让 SSD 读懂业务优先级——NeoHint 的设计与实践"
+  ]
+ },
+ {
+  "target": "美团技术团队",
+  "url": "https://wechat2rss.xlab.app/feed/eb4d04149424a874693a51c6fdda0dba8673f5e4.xml",
+  "category": "国内科技",
+  "status": 200,
+  "bytes": 1676835,
+  "items": 20,
+  "latest": "2026-11-26T02:24:00.000Z",
+  "firstTitles": [
+   "美团第四届低空经济与具身智能挑战赛圆满收官",
+   "从模仿到自我纠错：Keeta客服模型的RSI实践"
+  ]
+ },
+ {
+  "target": "小米技术",
+  "url": "https://wechat2rss.xlab.app/feed/20bc9c3251b3c4f73d3b53aa1f1ab853d05d4cbc.xml",
+  "category": "国内科技",
+  "status": 200,
+  "bytes": 1263631,
+  "items": 20,
+  "latest": "2026-11-30T09:00:00.000Z",
+  "firstTitles": [
+   "2026年6G发展大会｜小米6G创新成果筑基人车家智联",
+   "会指，才看得清：小米开源多模态模型 Xiaomi-Lens-0"
+  ]
+ },
+ {
+  "target": "哔哩哔哩技术",
+  "url": "https://wechat2rss.xlab.app/feed/434235d4815fdb8447ff3127fc053ceb8b3aada6.xml",
+  "category": "国内科技",
+  "status": 200,
+  "bytes": 1306539,
+  "items": 20,
+  "latest": "2026-10-20T04:00:00.000Z",
+  "firstTitles": [
+   "Index-Translate：支持 150 种语言的多模态翻译模型是如何炼成的",
+   "EMNLP 2026 Oral｜HOMURA：面向时间受限场景的 LLM 翻译强"
+  ]
+ },
+ {
+  "target": "得物技术",
+  "url": "https://wechat2rss.xlab.app/feed/f3a42bd249ec6e8834ae761d8d0f85a949950944.xml",
+  "category": "国内科技",
+  "status": 200,
+  "bytes": 1212651,
+  "items": 20,
+  "latest": "2026-11-26T04:00:00.000Z",
+  "firstTitles": [
+   "Akashic知识工程实践｜得物技术",
+   "Computer Use与Browser Use：揭秘Agent如何操作电脑和浏"
+  ]
+ },
+ {
+  "target": "Datawhale",
+  "url": "https://wechat2rss.xlab.app/feed/4d620d988cb21cfeefd2263207221f0dc70df9ff.xml",
+  "category": "国内科技",
+  "status": 200,
+  "bytes": 780469,
+  "items": 20,
+  "latest": "2026-11-30T15:32:00.000Z",
+  "firstTitles": [
+   "突发！Dario刚刚官宣推迟下一代Claude训练",
+   "刚刚！首个成体系的具身智能中文教程开源了！"
+  ]
+ },
+ {
+  "target": "我爱计算机视觉",
+  "url": "https://wechat2rss.xlab.app/feed/b81ffcfff1107b5265cd7e39de610dc7ca72caf4.xml",
+  "category": "国内科技",
+  "status": 200,
+  "bytes": 3840699,
+  "items": 20,
+  "latest": "2026-11-27T15:46:00.000Z",
+  "firstTitles": [
+   "瓶子送到了，机器人走对路了吗？上海交大与同济推出 RoboInF",
+   "连中 CVPR/ICML/NeurIPS'26！从黑盒寻优、机制稀疏到动静协同，"
+  ]
+ },
+ {
+  "target": "PaperWeekly",
+  "url": "https://wechat2rss.xlab.app/feed/3be891c2f4e526629ab055a297cc2cd6c1f0a563.xml",
+  "category": "国内科技",
+  "status": 200,
+  "bytes": 2128692,
+  "items": 20,
+  "latest": "2026-11-27T12:35:00.000Z",
+  "firstTitles": [
+   "2026年RSI十大论文：AI自我进化走到哪一步了？",
+   "业界首个！800B大模型参与，跨词表OPD跑通编程Agent"
+  ]
+ },
+ {
+  "target": "夕小瑶科技说",
+  "url": "https://wechat2rss.xlab.app/feed/a1cd365aa14ed7d64cabfc8aa086da40ecaba34d.xml",
+  "category": "国内科技",
+  "status": 200,
+  "bytes": 628152,
+  "items": 20,
+  "latest": "2026-11-26T02:45:00.000Z",
+  "firstTitles": [
+   "黎曼猜想那份1740万行的证明，被砍掉了99.5%！",
+   "一手体验豆包 Personal Agent「小豆」：比价购物、代打电话，它开始真"
+  ]
+ },
+ {
+  "target": "集智俱乐部",
+  "url": "https://wechat2rss.xlab.app/feed/8540570d27c0bfe0a219173cf1ace83ae79445cb.xml",
+  "category": "国内科技",
+  "status": 200,
+  "bytes": 2248977,
+  "items": 20,
+  "latest": "2026-12-01T06:30:00.000Z",
+  "firstTitles": [
+   "集智百科：亨利·庞加莱 Jules Henri Poincaré",
+   "PNAS：液态⽔中的因果性——玻璃态动⼒学涌现的标志"
+  ]
+ },
+ {
+  "target": "机器学习初学者",
+  "url": "https://wechat2rss.xlab.app/feed/c5f385197ef56f9345db0daf1e46419af8c7d664.xml",
+  "category": "国内科技",
+  "status": 200,
+  "bytes": 1396110,
+  "items": 17,
+  "latest": "2025-08-16T07:40:00.000Z",
+  "firstTitles": [
+   "学生吐槽：为什么大学里管行政的老师很多都脸难看？",
+   "图像基础处理保姆级教程（蒙娜丽莎图像为例）"
+  ]
+ },
+ {
+  "target": "古明地觉的编程教室",
+  "url": "https://wechat2rss.xlab.app/feed/9e21dbf7a7cca45762bbed43f86cf04f82b23e1a.xml",
+  "category": "国内科技",
+  "status": 200,
+  "bytes": 508184,
+  "items": 20,
+  "latest": "2026-03-07T06:52:00.000Z",
+  "firstTitles": [
+   "兜兜转转，我还是回到了 ChatGPT 的怀中",
+   "悲报：Claude 账号被禁。Anthropic，我燥你冯"
+  ]
+ },
+ {
+  "target": "机器之心",
+  "url": "https://wechat2rss.xlab.app/feed/51e92aad2728acdd1fda7314be32b16639353001.xml",
+  "category": "国内科技",
+  "status": 200,
+  "bytes": 617203,
+  "items": 20,
+  "latest": "2026-12-01T03:36:00.000Z",
+  "firstTitles": [
+   "比DSpark再提速40%！jetspec++让投机解码学会预判与自我修正",
+   "Claude找到后量子加密新弱点？Anthropic连发四篇论文，密码学家发出警"
+  ]
+ },
+ {
+  "target": "量子位",
+  "url": "https://wechat2rss.xlab.app/feed/7131b577c61365cb47e81000738c10d872685908.xml",
+  "category": "国内科技",
+  "status": 200,
+  "bytes": 1673046,
+  "items": 20,
+  "latest": "2026-11-30T05:10:00.000Z",
+  "firstTitles": [
+   "量子位编辑作者招聘",
+   "来现场见｜最新嘉宾阵容！MEET2027带你看懂明年AI风向！"
+  ]
+ },
+ {
+  "target": "新智元",
+  "url": "https://wechat2rss.xlab.app/feed/ede30346413ea70dbef5d485ea5cbb95cca446e7.xml",
+  "category": "国内科技",
+  "status": 200,
+  "bytes": 1060851,
+  "items": 20,
+  "latest": "2026-11-30T04:39:00.000Z",
+  "firstTitles": [
+   "科研的「珍妮纺纱机」RSI时刻！社区级Agent网络科研",
+   "悬案告破！HungerG真身曝光：阶跃Step 5"
+  ]
+ },
+ {
+  "target": "极客公园",
+  "url": "https://wechat2rss.xlab.app/feed/1a5aec98e71c707c8ca092bc2c255b9d4bac477d.xml",
+  "category": "国内科技",
+  "status": 200,
+  "bytes": 733794,
+  "items": 20,
+  "latest": "2026-12-01T00:59:00.000Z",
+  "firstTitles": [
+   "与听证会撞期，黄仁勋或缺席 GTC 大会；苹果推出 5 款（RED）新品；Ant",
+   "IF 2027 周末见！希望这次看到你"
+  ]
+ },
+ {
+  "target": "落日间",
+  "url": "https://wechat2rss.xlab.app/feed/9c4b3d62a24fdf1863421984ad23e0c63e317614.xml",
+  "category": "音乐科技",
+  "status": 200,
+  "bytes": 811140,
+  "items": 20,
+  "latest": "2026-01-13T08:11:00.000Z",
+  "firstTitles": [
+   "哪有生存挑战，哪就有怪物｜落日间新书上市",
+   "廢墟詩篇 Le bruit du temps (2023)"
+  ]
+ },
+ {
+  "target": "小众软件",
+  "url": "https://wechat2rss.xlab.app/feed/3261d5a75cfef238650a2cabd4bbf99669c2f334.xml",
+  "category": "音乐科技",
+  "status": 200,
+  "bytes": 234717,
+  "items": 20,
+  "latest": "2026-12-01T03:20:00.000Z",
+  "firstTitles": [
+   "123云盘取消免费用户，上传、下载文件权限",
+   "青小蛙写了一款软件，到处求卸载，争取早日让这个软件失去存在的意义"
+  ]
+ },
+ {
+  "target": "娜璋AI安全之家",
+  "url": "https://wechat2rss.xlab.app/feed/ac86a71f04b6d10cc5a87ec9ecc8c94fff5d80d1.xml",
+  "category": "国内科技",
+  "status": 200,
+  "bytes": 2584249,
+  "items": 20,
+  "latest": "2026-11-20T08:19:00.000Z",
+  "firstTitles": [
+   "[AI安全论文] (55)NDSS26 WebSpotter：Web攻击恶意载荷",
+   "[AI安全论文] (54)NDSS26 JSIMPLIFIER：大模型如何协同完"
+  ]
+ },
+ {
+  "target": "腾讯玄武实验室",
+  "url": "https://wechat2rss.xlab.app/feed/923c0e2f33b6d39c8a826a90f185725f0edb10e8.xml",
+  "category": "国内科技",
+  "status": 200,
+  "bytes": 153757,
+  "items": 20,
+  "latest": "2026-11-30T09:19:00.000Z",
+  "firstTitles": [
+   "每日安全动态推送(26/11/30)",
+   "每日安全动态推送(26/11/27)"
+  ]
+ },
+ {
+  "target": "腾讯科恩实验室",
+  "url": "https://wechat2rss.xlab.app/feed/13584cb01e8bf3297943a0dad49e53c6faf20611.xml",
+  "category": "国内科技",
+  "status": 200,
+  "bytes": 1680787,
+  "items": 20,
+  "latest": "2026-11-13T01:00:00.000Z",
+  "firstTitles": [
+   "Sec-Jev：面向基础安全场景的 System One 模型后训练",
+   "BinaryAI 支持本地 Agent 调用：把云端二进制安全带进日常工作流"
+  ]
+ },
+ {
+  "target": "奇安信XLab",
+  "url": "https://wechat2rss.xlab.app/feed/5c7b6eec254fbb0afac7abf4eae95573fc374555.xml",
+  "category": "国内科技",
+  "status": 200,
+  "bytes": 1748192,
+  "items": 20,
+  "latest": "2026-11-30T06:13:00.000Z",
+  "firstTitles": [
+   "GreedyRat：用全球电视盒子织起一张月入50万的黑产网",
+   "警惕 cwpdoor：寄生在 Control Web Panel 中的零检出被动"
+  ]
+ },
+ {
+  "target": "奇安信技术研究院",
+  "url": "https://wechat2rss.xlab.app/feed/77a8d89f12dcb0aa75a19731e474a63427089081.xml",
+  "category": "国内科技",
+  "status": 200,
+  "bytes": 1146384,
+  "items": 20,
+  "latest": "2026-11-19T09:37:00.000Z",
+  "firstTitles": [
+   "【天穹】云查判“可信”，沙箱判“危险”：一枚 PlugX 样本的罗生门",
+   "【天穹】借壳入核：一纸合法签名背后的驱动注入暗链"
+  ]
+ },
+ {
+  "target": "绿盟科技研究通讯",
+  "url": "https://wechat2rss.xlab.app/feed/21b46d78e363b85d6927970267ecea4904f06bc8.xml",
+  "category": "国内科技",
+  "status": 200,
+  "bytes": 1352055,
+  "items": 20,
+  "latest": "2026-11-27T10:13:00.000Z",
+  "firstTitles": [
+   "AI与云安全事件案例分析周报 | 2026年11月23日至11月27日",
+   "AI与云安全事件案例分析周报 | 2026年11月16日至11月20日"
+  ]
+ },
+ {
+  "target": "微步在线研究响应中心",
+  "url": "https://wechat2rss.xlab.app/feed/ac64c385ebcdb17fee8df733eb620a22b979928c.xml",
+  "category": "国内科技",
+  "status": 200,
+  "bytes": 431969,
+  "items": 20,
+  "latest": "2026-11-24T10:12:00.000Z",
+  "firstTitles": [
+   "原创漏洞 | VMware vCenter Server 未授权管理员用户创建漏",
+   "已复现！FineReport FVS 模板未授权导入代码执行漏洞"
+  ]
+ },
+ {
+  "target": "360威胁情报中心",
+  "url": "https://wechat2rss.xlab.app/feed/920f171e3dae0c8eeb4c97b366b229ba19807732.xml",
+  "category": "国内科技",
+  "status": 200,
+  "bytes": 1292154,
+  "items": 20,
+  "latest": "2026-11-25T09:30:00.000Z",
+  "firstTitles": [
+   "APT-C-09（摩诃草）近期使用 settingcontent-ms 攻击活动",
+   "APT-C-35（肚脑虫）组织使用节日主题诱饵对巴基斯坦的攻击活动分析"
+  ]
+ },
+ {
+  "target": "安全学术圈",
+  "url": "https://wechat2rss.xlab.app/feed/8c5d5f0004e7231abeb01dac49cac5da4ec6933d.xml",
+  "category": "国内科技",
+  "status": 200,
+  "bytes": 1447768,
+  "items": 20,
+  "latest": "2026-11-30T10:30:00.000Z",
+  "firstTitles": [
+   "武汉大学 | 通过功能耦合式欺骗防御 LLM 网页扫描器",
+   "2026年CCF-绿盟科技“鲲鹏”科研基金项目申报指南"
+  ]
+ },
+ {
+  "target": "DataCon大数据安全分析比赛",
+  "url": "https://wechat2rss.xlab.app/feed/4ebcb3d5a0bdb5fada48eb901a77910f8cbef585.xml",
+  "category": "国内科技",
+  "status": 200,
+  "bytes": 1054894,
+  "items": 20,
+  "latest": "2026-11-30T10:05:00.000Z",
+  "firstTitles": [
+   "DataCon2026秋季赛 明日开赛!",
+   "DataCon赛前解读-智能化漏洞环境复现专项赛早知道"
+  ]
+ },
+ {
+  "target": "FuzzWiki",
+  "url": "https://wechat2rss.xlab.app/feed/1ec2c6e96e3acea1281658383ee23f212a4f22a4.xml",
+  "category": "国内科技",
+  "status": 200,
+  "bytes": 2957151,
+  "items": 20,
+  "latest": "2025-07-14T03:31:00.000Z",
+  "firstTitles": [
+   "CKGFuzzer：通过代码知识库强化基于LLM的模糊测试驱动生成",
+   "ECFuzz：面向大规模系统配置项设置的高效模糊测试"
+  ]
+ }
+]

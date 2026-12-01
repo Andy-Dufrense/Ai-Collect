@@ -50,6 +50,7 @@ from sogou_wechat import (
 from source_utils import is_safe_http_url
 from text_utils import (
     is_likely_mojibake,
+    normalized_title_key,
     recover_publish_time_from_summary,
     recover_title_from_summary,
     repair_mojibake,
@@ -70,6 +71,7 @@ CREATE TABLE IF NOT EXISTS news (
     category TEXT NOT NULL DEFAULT 'RSS',
     dedupe_key TEXT,
     title_zh TEXT,
+    title_key TEXT,
     is_hardware INTEGER NOT NULL DEFAULT 0,
     is_software INTEGER NOT NULL DEFAULT 0
 );
@@ -79,6 +81,9 @@ CREATE UNIQUE INDEX IF NOT EXISTS idx_news_link_unique
 
 CREATE INDEX IF NOT EXISTS idx_news_publish_time
     ON news(publish_time DESC);
+
+CREATE INDEX IF NOT EXISTS idx_news_title_key_time
+    ON news(title_key, publish_time DESC);
 
 CREATE TABLE IF NOT EXISTS app_meta (
     meta_key TEXT PRIMARY KEY,
@@ -142,6 +147,8 @@ def initialize_database() -> None:
             connection.execute("ALTER TABLE news ADD COLUMN dedupe_key TEXT")
         if "title_zh" not in columns:
             connection.execute("ALTER TABLE news ADD COLUMN title_zh TEXT")
+        if "title_key" not in columns:
+            connection.execute("ALTER TABLE news ADD COLUMN title_key TEXT")
         if "is_hardware" not in columns:
             connection.execute(
                 "ALTER TABLE news "
@@ -163,6 +170,18 @@ def initialize_database() -> None:
         connection.execute(
             "CREATE INDEX IF NOT EXISTS idx_news_content_flags "
             "ON news(is_hardware, is_software, publish_time DESC)"
+        )
+        connection.execute(
+            "CREATE INDEX IF NOT EXISTS idx_news_title_key_time "
+            "ON news(title_key, publish_time DESC)"
+        )
+        rows = connection.execute("SELECT id, title FROM news").fetchall()
+        connection.executemany(
+            "UPDATE news SET title_key = ? WHERE id = ?",
+            [
+                (normalized_title_key(str(row["title"] or "")), int(row["id"]))
+                for row in rows
+            ],
         )
         _repair_existing_mojibake_news(connection)
         _purge_unrepairable_mojibake_news(connection)
@@ -727,6 +746,7 @@ def save_news_items(
                 fetched_at_utc,
                 publish_time,
             )
+            parsed_publish_time: datetime | None = None
             if publish_time:
                 try:
                     parsed_publish_time = datetime.fromisoformat(
@@ -748,6 +768,7 @@ def save_news_items(
             )
             source_focus = str(item.get("source_focus", "")).strip().casefold()
             dedupe_key = str(item.get("dedupe_key", "")).strip() or link
+            title_key = normalized_title_key(title)
             raw_title_zh = item.get("title_zh")
             title_zh = (
                 str(raw_title_zh).strip() if raw_title_zh is not None else None
@@ -787,6 +808,37 @@ def save_news_items(
             if is_promotional_title(title, title_zh or ""):
                 continue
 
+            existing_dedupe = connection.execute(
+                "SELECT 1 FROM news WHERE dedupe_key = ? LIMIT 1",
+                (dedupe_key,),
+            ).fetchone()
+            if (
+                existing_dedupe is None
+                and title_key
+                and parsed_publish_time is not None
+            ):
+                published_utc = parsed_publish_time.astimezone(timezone.utc)
+                duplicate_title = connection.execute(
+                    """
+                    SELECT 1
+                    FROM news
+                    WHERE title_key = ?
+                      AND publish_time BETWEEN ? AND ?
+                    LIMIT 1
+                    """,
+                    (
+                        title_key,
+                        (
+                            published_utc - timedelta(days=7)
+                        ).isoformat(timespec="seconds"),
+                        (
+                            published_utc + timedelta(days=7)
+                        ).isoformat(timespec="seconds"),
+                    ),
+                ).fetchone()
+                if duplicate_title is not None:
+                    continue
+
             cursor = connection.execute(
                 """
                 INSERT OR IGNORE INTO news
@@ -799,11 +851,12 @@ def save_news_items(
                         category,
                         dedupe_key,
                         title_zh,
+                        title_key,
                         is_hardware,
                         is_software
                     )
                 VALUES
-                    (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 """,
                 (
                     title,
@@ -814,6 +867,7 @@ def save_news_items(
                     category,
                     dedupe_key,
                     title_zh,
+                    title_key,
                     int(is_hardware),
                     int(is_software),
                 ),
@@ -832,6 +886,7 @@ def save_news_items(
                         summary = ?,
                         category = ?,
                         title_zh = COALESCE(?, title_zh),
+                        title_key = ?,
                         is_hardware = ?,
                         is_software = ?
                     WHERE dedupe_key = ?
@@ -844,6 +899,7 @@ def save_news_items(
                         summary,
                         category,
                         title_zh,
+                        title_key,
                         int(is_hardware),
                         int(is_software),
                         dedupe_key,

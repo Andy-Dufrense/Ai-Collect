@@ -554,6 +554,12 @@ def _parse_publish_time(entry: Any) -> str | None:
             return publish_time.isoformat(timespec="seconds")
         except (OverflowError, TypeError, ValueError):
             continue
+    for field_name in ("published", "updated", "created", "pubDate"):
+        raw_value = str(getattr(entry, field_name, "") or "").strip()
+        if raw_value:
+            parsed_text = _parse_date_text(raw_value)
+            if parsed_text:
+                return parsed_text
     return None
 
 
@@ -955,6 +961,8 @@ def fetch_one_source(
     for entry in entries:
         title = _clean_html(entry.title)
         link = entry.link.strip()
+        if link.startswith("//"):
+            link = f"https:{link}"
         summary = entry.summary
 
         # 标题、简介中任一位置同时覆盖两类关键词即可保留。
