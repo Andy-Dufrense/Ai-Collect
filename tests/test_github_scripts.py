@@ -78,6 +78,7 @@ class GitHubScriptTests(unittest.TestCase):
         self.assertIn('python-version: "3.14"', workflow)
         self.assertNotIn("python -m unittest", workflow)
         self.assertIn("python -m unittest discover -s tests -v", tests_workflow)
+        self.assertIn("continue-on-error: true", tests_workflow)
         self.assertIn("for attempt in 1 2 3", workflow)
         self.assertIn("git rebase origin/main", workflow)
 
