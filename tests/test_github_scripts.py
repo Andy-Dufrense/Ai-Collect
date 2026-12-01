@@ -74,6 +74,7 @@ class GitHubScriptTests(unittest.TestCase):
         ).read_text(encoding="utf-8")
 
         self.assertIn("timeout-minutes: 90", workflow)
+        self.assertIn("CUSTOM_SOURCES_JSON", workflow)
         self.assertIn('python-version: "3.14"', workflow)
         self.assertNotIn("python -m unittest", workflow)
         self.assertIn("python -m unittest discover -s tests -v", tests_workflow)

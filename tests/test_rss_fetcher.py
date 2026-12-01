@@ -443,8 +443,9 @@ class RssFetcherTests(unittest.TestCase):
                 _category: str = "RSS",
                 *,
                 source_focus: str = "",
+                private_source: bool = False,
             ):
-                del source_focus
+                del source_focus, private_source
                 nonlocal call_count
                 call_count += 1
                 if call_count == 1:

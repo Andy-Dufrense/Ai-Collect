@@ -498,6 +498,59 @@ curl http://127.0.0.1:5000/health
 保存后执行 `./manage.sh restart` 即可。该文件只保存 RSS 地址，不保存微信账号、
 密码或 Cookie。
 
+### 在 GitHub Actions 中安全配置公众号 RSS
+
+如果 RSS 地址包含私密 Token，不要把 `custom_sources.json` 提交到公开仓库。
+改为在 GitHub 仓库中添加 Actions Secret：
+
+1. 从 Wechat2RSS、WeRSS 或其他已授权服务取得公众号 RSS 地址。
+2. 打开 GitHub 仓库：
+
+```text
+Settings → Secrets and variables → Actions
+```
+
+3. 新建 Repository secret，名称必须是：
+
+```text
+CUSTOM_SOURCES_JSON
+```
+
+4. Secret 内容填写完整 JSON，例如：
+
+```json
+{
+  "sources": [
+    {
+      "source": "机器之心公众号",
+      "url": "https://your-wechat-rss.example/feed/private-token.xml",
+      "category": "微信公众号"
+    }
+  ]
+}
+```
+
+5. 打开：
+
+```text
+Actions → Update news and deploy Pages → Run workflow
+```
+
+工作流会读取该 Secret，抓取授权 RSS，并把文章写入正常的内容过滤、分类、
+翻译和发布链路。Actions 日志会隐藏 RSS 路径与 Token，只显示主机名。
+
+本地调试时可以临时使用：
+
+```bash
+export CUSTOM_SOURCES_JSON='{"sources":[{"source":"机器之心公众号","url":"https://example.com/feed.xml","category":"微信公众号"}]}'
+./manage.sh fetch
+```
+
+如果使用 Wechat2RSS 公开实例，先确认目标公众号已在公开目录中；如果不在，
+需要按该项目说明提交收录，或部署私有实例并提供 GitHub Actions 可访问的
+HTTPS RSS 地址。仅在本机 `localhost` 运行的 RSS 服务无法被 GitHub Actions
+访问。
+
 ## 十、GitHub Pages（免费长期在线）
 
 GitHub Pages 是无服务器方案，适合不希望购买云服务器的场景。它不是直接运行

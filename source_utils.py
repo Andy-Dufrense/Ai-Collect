@@ -46,3 +46,15 @@ def is_safe_http_url(value: str) -> bool:
         parsed.scheme.casefold() in {"http", "https"}
         and bool(parsed.hostname)
     )
+
+
+def redact_url(value: str) -> str:
+    """隐藏 URL 路径和查询参数，只保留协议与主机名用于日志。"""
+
+    try:
+        parsed = urlsplit(str(value or ""))
+    except ValueError:
+        return "已隐藏地址"
+    if parsed.scheme not in {"http", "https"} or not parsed.hostname:
+        return "已隐藏地址"
+    return f"{parsed.scheme}://{parsed.hostname}"

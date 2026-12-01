@@ -8,6 +8,7 @@
 from __future__ import annotations
 
 import os
+import json
 import re
 import tempfile
 import unittest
@@ -42,10 +43,34 @@ from config import (
     SOGOU_PRIORITY_KEYWORD_QUERIES,
     SOGOU_SOURCE_QUERIES,
     SOGOU_WECHAT_QUERIES,
+    _load_custom_rss_sources,
 )
 
 
 class NewsFilterTests(unittest.TestCase):
+    def test_custom_wechat_rss_can_come_from_actions_secret(self) -> None:
+        secret_value = json.dumps(
+            {
+                "sources": [
+                    {
+                        "source": "机器之心公众号",
+                        "url": "https://wechat.example/feed/private-token.xml",
+                        "category": "微信公众号",
+                    }
+                ]
+            }
+        )
+        with patch.dict(
+            os.environ,
+            {"CUSTOM_SOURCES_JSON": secret_value},
+        ):
+            sources = _load_custom_rss_sources()
+
+        self.assertEqual(len(sources), 1)
+        self.assertEqual(sources[0]["source"], "机器之心公众号")
+        self.assertEqual(sources[0]["category"], "微信公众号")
+        self.assertEqual(sources[0]["private"], "1")
+
     """验证需求中的关键词过滤规则。"""
 
     def test_keeps_news_with_ai_and_music_keywords(self) -> None:

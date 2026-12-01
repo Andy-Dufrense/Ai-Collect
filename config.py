@@ -505,13 +505,21 @@ def _load_custom_rss_sources() -> tuple[dict[str, str], ...]:
     再写入 custom_sources.json。这里只读取配置，不处理第三方账号密码。
     """
 
-    custom_path = BASE_DIR / "custom_sources.json"
-    if not custom_path.exists():
-        return ()
-
+    secret_json = os.getenv("CUSTOM_SOURCES_JSON", "").strip()
+    private_source = bool(secret_json)
     try:
-        raw_data = json.loads(custom_path.read_text(encoding="utf-8"))
-        entries = raw_data.get("sources", []) if isinstance(raw_data, dict) else raw_data
+        if secret_json:
+            raw_data = json.loads(secret_json)
+        else:
+            custom_path = BASE_DIR / "custom_sources.json"
+            if not custom_path.exists():
+                return ()
+            raw_data = json.loads(custom_path.read_text(encoding="utf-8"))
+        entries = (
+            raw_data.get("sources", [])
+            if isinstance(raw_data, dict)
+            else raw_data
+        )
     except (OSError, json.JSONDecodeError, AttributeError):
         return ()
 
@@ -523,9 +531,14 @@ def _load_custom_rss_sources() -> tuple[dict[str, str], ...]:
         url = str(entry.get("url", "")).strip()
         category = str(entry.get("category", "授权 RSS")).strip() or "授权 RSS"
         if source and url.startswith(("http://", "https://")):
-            valid_sources.append(
-                {"source": source, "url": url, "category": category}
-            )
+            valid_source = {
+                "source": source,
+                "url": url,
+                "category": category,
+            }
+            if private_source:
+                valid_source["private"] = "1"
+            valid_sources.append(valid_source)
     return tuple(valid_sources)
 
 

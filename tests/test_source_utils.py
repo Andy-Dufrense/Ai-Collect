@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import unittest
 
-from source_utils import display_source_name, is_safe_http_url
+from source_utils import display_source_name, is_safe_http_url, redact_url
 
 
 class SourceUtilsTests(unittest.TestCase):
@@ -35,6 +35,12 @@ class SourceUtilsTests(unittest.TestCase):
         self.assertFalse(is_safe_http_url("data:text/html,hello"))
         self.assertFalse(is_safe_http_url("file:///tmp/news.html"))
         self.assertFalse(is_safe_http_url("https://example.com/a b"))
+
+    def test_private_source_url_is_redacted_for_logs(self) -> None:
+        self.assertEqual(
+            redact_url("https://wechat.example/private/token.xml?key=secret"),
+            "https://wechat.example",
+        )
 
 
 if __name__ == "__main__":

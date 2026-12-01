@@ -74,6 +74,7 @@ from github_discovery import fetch_github_discovery
 from github_releases import fetch_github_releases
 from direct_site import fetch_direct_site
 from sogou_wechat import fetch_sogou_query
+from source_utils import redact_url
 from wechat_article import fetch_wechat_article
 
 
@@ -924,6 +925,7 @@ def fetch_one_source(
     category: str = "RSS",
     *,
     source_focus: str = "",
+    private_source: bool = False,
 ) -> tuple[list[dict[str, str | None]], int, int]:
     """
     抓取并解析一个 RSS 源。
@@ -933,7 +935,11 @@ def fetch_one_source(
     导致其他源也不能抓取。
     """
 
-    LOGGER.info("开始抓取：%s (%s)", source, url)
+    LOGGER.info(
+        "开始抓取：%s (%s)",
+        source,
+        redact_url(url) if private_source else url,
+    )
     response = session.get(url, timeout=REQUEST_TIMEOUT_SECONDS)
     response.raise_for_status()
 
@@ -1172,9 +1178,16 @@ def _fetch_and_save_news_unlocked() -> FetchResult:
                             source_url,
                             source_category,
                             source_focus=source_config.get("focus", ""),
+                            private_source=source_config.get("private") == "1",
                         )
                 except requests.RequestException as exc:
-                    route_error = f"{route.label} 失败：{exc}"
+                    error_text = str(exc)
+                    if source_config.get("private") == "1":
+                        error_text = error_text.replace(
+                            source_url,
+                            redact_url(source_url),
+                        )
+                    route_error = f"{route.label} 失败：{error_text}"
                     LOGGER.warning("%s：%s", source_name, route_error)
                     source_errors.append(route_error)
                     continue
