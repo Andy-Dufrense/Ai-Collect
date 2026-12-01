@@ -10,7 +10,7 @@ const state = {
     currentPage: 1,
 };
 const PAGE_SIZE = 20;
-const MAX_ITEMS_PER_SOURCE_PER_PAGE = 6;
+const MAX_ITEMS_PER_SOURCE_PER_PAGE = 3;
 const DATE_TIME_FORMATTER = new Intl.DateTimeFormat("zh-CN", {
     timeZone: "Asia/Shanghai",
     year: "numeric",

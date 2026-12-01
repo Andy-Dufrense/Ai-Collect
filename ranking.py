@@ -73,7 +73,7 @@ HOT_TERMS = (
 )
 
 PAGE_SIZE = 20
-MAX_ITEMS_PER_SOURCE_PER_PAGE = 6
+MAX_ITEMS_PER_SOURCE_PER_PAGE = 3
 
 
 def _parse_utc(value: str | None) -> datetime | None:

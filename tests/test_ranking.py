@@ -305,7 +305,7 @@ class RankingTests(unittest.TestCase):
         first_page = ranked[:20]
         self.assertLessEqual(
             sum(item["source"] == "搜狗微信" for item in first_page),
-            6,
+            3,
         )
         self.assertGreater(len({item["source"] for item in first_page}), 6)
 
