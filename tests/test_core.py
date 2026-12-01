@@ -723,6 +723,21 @@ class NewsFilterTests(unittest.TestCase):
         ):
             self.assertIn(name, names)
 
+    def test_major_chinese_technology_sources_are_configured(self) -> None:
+        names = {source["source"] for source in RSS_SOURCES}
+        for name in (
+            "36氪",
+            "机器之心",
+            "虎嗅",
+            "品玩",
+            "InfoQ中文",
+            "量子位",
+            "新智元",
+            "智东西",
+        ):
+            self.assertIn(name, names)
+            self.assertIn(name, SOGOU_EXPLICIT_SITES)
+
     def test_baidu_hardware_queries_run_before_later_queries(self) -> None:
         """硬件方向应排在前面，避免百度触发验证后只留下软件结果。"""
 

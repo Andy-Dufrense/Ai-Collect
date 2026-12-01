@@ -86,6 +86,46 @@ BUILT_IN_RSS_SOURCES: Final[tuple[dict[str, str], ...]] = (
         "category": "国内科技",
     },
     {
+        "source": "36氪",
+        "url": "https://36kr.com/feed",
+        "category": "国内科技",
+    },
+    {
+        "source": "机器之心",
+        "url": "https://www.jiqizhixin.com/rss",
+        "category": "国内科技",
+    },
+    {
+        "source": "虎嗅",
+        "url": "https://www.huxiu.com/rss/0.xml",
+        "category": "国内科技",
+    },
+    {
+        "source": "品玩",
+        "url": "https://www.pingwest.com/feed",
+        "category": "国内科技",
+    },
+    {
+        "source": "InfoQ中文",
+        "url": "https://www.infoq.cn/feed",
+        "category": "国内科技",
+    },
+    {
+        "source": "量子位",
+        "url": "https://www.qbitai.com/feed",
+        "category": "国内科技",
+    },
+    {
+        "source": "新智元",
+        "url": "https://www.ai-era.com/feed",
+        "category": "国内科技",
+    },
+    {
+        "source": "智东西",
+        "url": "https://www.zhidx.com/feed",
+        "category": "国内科技",
+    },
+    {
         "source": "TechCrunch",
         "url": "https://techcrunch.com/feed/",
         "category": "国际科技",
@@ -499,6 +539,17 @@ SOGOU_EXPLICIT_SITES: Final[dict[str, dict[str, str]]] = {
         "name": "黑马创业",
         "url": "https://www.iheima.com/",
     },
+    "36氪": {"name": "36氪", "url": "https://36kr.com/"},
+    "机器之心": {
+        "name": "机器之心",
+        "url": "https://www.jiqizhixin.com/",
+    },
+    "虎嗅": {"name": "虎嗅", "url": "https://www.huxiu.com/"},
+    "品玩": {"name": "品玩", "url": "https://www.pingwest.com/"},
+    "InfoQ中文": {"name": "InfoQ中文", "url": "https://www.infoq.cn/"},
+    "量子位": {"name": "量子位", "url": "https://www.qbitai.com/"},
+    "新智元": {"name": "新智元", "url": "https://www.ai-era.com/"},
+    "智东西": {"name": "智东西", "url": "https://www.zhidx.com/"},
     "KVR Audio": {"name": "KVR Audio", "url": "https://www.kvraudio.com/"},
     "Gearspace": {"name": "Gearspace", "url": "https://gearspace.com/"},
     "Production Expert": {
